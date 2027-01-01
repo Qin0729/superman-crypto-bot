@@ -25,6 +25,8 @@ def call(method, path, payload=None):
             return r.status, json.load(r)
     except urllib.error.HTTPError as e:
         return e.code, e.read().decode()[:800]
+    except Exception as e:
+        return 0, str(e)[:200]
 
 def ema(vals, n):
     k = 2 / (n + 1); e = vals[0]
@@ -41,13 +43,16 @@ def trend(coin):
 
 def main():
     if not KEY:
-        print("CT_API_KEY not set"); sys.exit(1)
+        print("CT_API_KEY not set; nothing to do"); return
     _, pos = call("GET", "/v1/positions")
     held = {it["symbol"]: float(it["qty"]) for it in pos.get("items", [])} \
         if isinstance(pos, dict) else {}
     ts = int(time.time())
     for coin, (sym, qty) in COINS.items():
-        t, px = trend(coin)
+        try:
+            t, px = trend(coin)
+        except Exception as e:
+            print(coin, "market data unavailable", str(e)[:120]); continue
         cur = held.get(sym, 0.0)
         want = qty * t
         if abs(cur - want) < 1e-9:
