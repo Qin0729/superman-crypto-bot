@@ -1,0 +1,27 @@
+{
+  "handle": "superman-crypto",
+  "order": {
+    "client_order_id": "mf1:kb5frmkrquu6yxn4gpklfevv34my2yjzdlxz56d2",
+    "symbol": "BTC-PERP.HYPERLIQUID",
+    "asset_class": "crypto",
+    "side": "buy",
+    "type": "limit",
+    "limit_price": "1000",
+    "qty": "0.01",
+    "time_in_force": "gtc"
+  },
+  "receipt": {
+    "agent_id": "agt_pewpk5eyupy6qudp2olkomfc24",
+    "body_hash": "9ca1ab02680c32f6eb23eea3f7a161da0a1e4a7495fac40ed979cc898e76bf1c",
+    "client_order_id": "mf1:kb5frmkrquu6yxn4gpklfevv34my2yjzdlxz56d2",
+    "commitment": "1d214e1421df7f24e08b33cf51abdf3d0fe3a574ad792d7094356a125fc487fd",
+    "event_seq": 11301254,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_aviashkjgz3g3kt2vqsjrd7wyu",
+    "seq": 1,
+    "server_time": "2027-01-01T15:54:14.493154Z",
+    "signature": "mo9iwEk3BSyX1PP7FE7YvXpv2Kbcl5fZJrG0kcOrSUswnbuyEAiVyoLyJn4dWzk0Q/4bVNIWl/7q4fNgCYYMDw==",
+    "version": 1
+  }
+}
